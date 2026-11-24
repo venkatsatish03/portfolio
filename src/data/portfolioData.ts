@@ -192,7 +192,7 @@ export const projects: readonly ProjectItem[] = [
       },
       {
         label: 'GitHub Repository',
-        url: 'https://github.com/Yashwanth112004/Hedera-APEX-Hackathon',
+        url: 'https://github.com/venkatsatish03/Ojasraksha',
         type: 'github',
       },
     ],
