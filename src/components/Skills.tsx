@@ -95,14 +95,17 @@ export function Skills() {
         </div>
 
         {/* Editorial Horizontal Rows matching reference image */}
-        <div className="divide-y divide-border/80 border-t border-b border-border/80">
+        <div className="rounded-3xl glass-panel divide-y divide-border/70 px-4 sm:px-8 overflow-hidden">
           {capabilitiesData.map((item) => {
             const isExpanded = expandedRow === item.id
 
             return (
               <motion.div
-                className={`group cursor-pointer py-8 sm:py-10 transition-colors px-2 sm:px-4 ${isExpanded ? 'bg-surface/70' : 'hover:bg-surface/40'
-                  }`}
+                className={`group cursor-pointer py-8 sm:py-10 transition-colors -mx-4 sm:-mx-8 px-4 sm:px-8 ${
+                  isExpanded
+                    ? 'bg-white/30 dark:bg-white/[0.06]'
+                    : 'hover:bg-white/20 dark:hover:bg-white/[0.03]'
+                }`}
                 initial={{ opacity: 0, y: 16 }}
                 key={item.id}
                 onClick={() => toggleRow(item.id)}
@@ -132,7 +135,7 @@ export function Skills() {
                     <div className="mt-4 flex flex-wrap gap-2">
                       {item.techStack.map((tech) => (
                         <span
-                          className="rounded-md bg-surface-raised px-2.5 py-1 font-mono text-[11px] text-secondary border border-border/60"
+                          className="rounded-md glass-badge px-2.5 py-1 font-mono text-[11px] text-secondary"
                           key={tech}
                         >
                           {tech}
@@ -206,7 +209,7 @@ export function Skills() {
                     <div className="flex flex-wrap gap-1.5">
                       {cat.items.map((item) => (
                         <span
-                          className="rounded-lg bg-surface/50 backdrop-blur-sm px-2.5 py-1 text-xs text-secondary border border-border/50"
+                          className="rounded-lg glass-badge px-2.5 py-1 text-xs text-secondary"
                           key={item}
                         >
                           {item}
@@ -218,14 +221,14 @@ export function Skills() {
               </div>
 
               {/* Certifications Row */}
-              <div className="mt-8 rounded-2xl border border-border/70 bg-surface p-6">
+              <div className="mt-8 rounded-2xl glass-panel p-6">
                 <h4 className="font-mono text-xs font-bold uppercase tracking-wider text-accent mb-4">
                   Verified Certifications
                 </h4>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                   {certifications.map((cert) => (
                     <div
-                      className="flex items-center gap-2.5 rounded-xl border border-border/60 bg-surface-raised/70 p-3 text-xs text-secondary"
+                      className="flex items-center gap-2.5 rounded-xl border border-border/60 bg-white/30 dark:bg-white/[0.04] backdrop-blur-sm p-3 text-xs text-secondary"
                       key={cert.id}
                     >
                       <span className="h-2 w-2 rounded-full bg-accent shrink-0" />

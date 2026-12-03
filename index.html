@@ -5,17 +5,11 @@
     <script>
       ;(() => {
         try {
-          const storageKey = 'portfolio-theme'
-          const storedTheme = window.localStorage.getItem(storageKey)
-          const theme =
-            storedTheme === 'light' || storedTheme === 'dark'
-              ? storedTheme
-              : 'dark'
-
-          document.documentElement.setAttribute('data-theme', theme)
+          window.localStorage.setItem('portfolio-theme', 'dark')
         } catch {
-          document.documentElement.setAttribute('data-theme', 'dark')
+          // Ignore storage access restrictions
         }
+        document.documentElement.setAttribute('data-theme', 'dark')
       })()
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />

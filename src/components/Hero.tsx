@@ -6,6 +6,10 @@ import {
   competitiveProgramming,
 } from '@/data/portfolioData'
 import { HackerDossier } from '@/components/common/HackerDossier'
+import {
+  useSmoothScroll,
+  type SmoothScrollTarget,
+} from '@/context/smoothScrollContext'
 
 const containerVariants: Variants = {
   hidden: { opacity: 0 },
@@ -30,19 +34,20 @@ const itemVariants: Variants = {
   },
 }
 
-function scrollToSection(
-  sectionId: string,
-  event: MouseEvent<HTMLAnchorElement>,
-) {
-  const section = document.getElementById(sectionId)
-  if (section) {
-    event.preventDefault()
-    section.scrollIntoView({ behavior: 'smooth', block: 'start' })
-  }
-}
-
 export function Hero() {
   const [showDossier, setShowDossier] = useState(false)
+  const { scrollTo } = useSmoothScroll()
+
+  const handleScrollToSection = (
+    sectionId: string,
+    event: MouseEvent<HTMLAnchorElement>,
+  ) => {
+    const target: SmoothScrollTarget = `#${sectionId}`
+    if (document.getElementById(sectionId)) {
+      event.preventDefault()
+      scrollTo(target)
+    }
+  }
 
   const dossierCode = `const engineer = {
   name: "${personal.fullName}",
@@ -110,7 +115,7 @@ export function Hero() {
               <a
                 className="inline-flex h-12 items-center justify-center rounded-full bg-primary px-7 text-xs font-bold uppercase tracking-wider text-background transition-all duration-200 hover:bg-accent hover:text-white hover:scale-[1.02] active:scale-[0.98] shadow-sm"
                 href="#projects"
-                onClick={(e) => scrollToSection('projects', e)}
+                onClick={(e) => handleScrollToSection('projects', e)}
               >
                 <span>VIEW SELECTED WORK</span>
               </a>
@@ -118,7 +123,7 @@ export function Hero() {
               <a
                 className="group inline-flex h-12 items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-primary border-b-2 border-primary pb-0.5 transition-all hover:text-accent hover:border-accent"
                 href="#about"
-                onClick={(e) => scrollToSection('about', e)}
+                onClick={(e) => handleScrollToSection('about', e)}
               >
                 <span>READ ABOUT ME</span>
                 <span className="transition-transform duration-200 group-hover:translate-x-1">
@@ -145,96 +150,8 @@ export function Hero() {
             )}
           </div>
 
-          {/* Right Column: Orbital Atom Graphic with Floating VS Badge */}
-          <motion.div
-            className="lg:col-span-5 flex items-center justify-center relative py-6 lg:py-0"
-            variants={itemVariants}
-          >
-            <div className="relative w-[320px] h-[320px] sm:w-[400px] sm:h-[400px] lg:w-[440px] lg:h-[440px] flex items-center justify-center">
-              {/* SVG Orbital Geometry */}
-              <svg
-                aria-hidden="true"
-                className="w-full h-full text-foreground/20 overflow-visible"
-                viewBox="0 0 400 400"
-              >
-                {/* Orbital Ring 1 */}
-                <ellipse
-                  className="animate-orbital-1 origin-center"
-                  cx="200"
-                  cy="200"
-                  fill="none"
-                  rx="180"
-                  ry="70"
-                  stroke="currentColor"
-                  strokeDasharray="4 6"
-                  strokeOpacity="0.25"
-                  strokeWidth="1"
-                />
-
-                {/* Orbital Ring 2 */}
-                <ellipse
-                  className="animate-orbital-2 origin-center"
-                  cx="200"
-                  cy="200"
-                  fill="none"
-                  rx="180"
-                  ry="70"
-                  stroke="currentColor"
-                  strokeOpacity="0.3"
-                  strokeWidth="1.2"
-                  transform="rotate(60 200 200)"
-                />
-
-                {/* Orbital Ring 3 */}
-                <ellipse
-                  className="animate-orbital-3 origin-center"
-                  cx="200"
-                  cy="200"
-                  fill="none"
-                  rx="180"
-                  ry="70"
-                  stroke="currentColor"
-                  strokeOpacity="0.25"
-                  strokeWidth="1"
-                  transform="rotate(120 200 200)"
-                />
-
-                {/* Outer guide circle */}
-                <circle
-                  cx="200"
-                  cy="200"
-                  fill="none"
-                  r="150"
-                  stroke="currentColor"
-                  strokeDasharray="2 8"
-                  strokeOpacity="0.15"
-                  strokeWidth="1"
-                />
-              </svg>
-
-              {/* Center Orbital Nucleus: Glowing Orange Initials Badge */}
-              <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-10">
-                <motion.div
-                  animate={{
-                    y: [-4, 4, -4],
-                    scale: [1, 1.03, 1],
-                    transition: {
-                      duration: 4,
-                      repeat: Infinity,
-                      ease: 'easeInOut',
-                    },
-                  }}
-                  className="flex items-center justify-center"
-                >
-                  <div className="relative flex h-20 w-20 sm:h-24 sm:w-24 items-center justify-center rounded-full bg-accent/95 backdrop-blur-md border border-white/30 shadow-[0_0_40px_rgba(255,73,37,0.45)] text-white font-display text-xl sm:text-2xl font-extrabold tracking-tight">
-                    <span>VS</span>
-                    {/* Subtle pulsing outer ring */}
-                    <span className="absolute inset-0 rounded-full border border-white/50 animate-ping opacity-30" />
-                  </div>
-                </motion.div>
-              </div>
-            </div>
-          </motion.div>
+          {/* Right columns intentionally open to showcase the workspace video scene */}
+          <div aria-hidden="true" className="hidden lg:block lg:col-span-5" />
         </motion.div>
       </div>
 
@@ -249,7 +166,7 @@ export function Hero() {
           <a
             className="flex items-center gap-1.5 text-secondary hover:text-primary transition-colors"
             href="#projects"
-            onClick={(e) => scrollToSection('projects', e)}
+            onClick={(e) => handleScrollToSection('projects', e)}
           >
             <span>SCROLL TO EXPLORE</span>
             <span className="animate-bounce">↓</span>

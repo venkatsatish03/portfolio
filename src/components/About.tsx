@@ -24,7 +24,7 @@ export function About() {
             viewport={{ once: true }}
             whileInView={{ opacity: 1, y: 0 }}
           >
-            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-surface border border-border/80 p-6 flex flex-col justify-between shadow-sm">
+            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl glass-panel p-6 flex flex-col justify-between">
               <div className="flex items-center justify-between text-xs font-mono text-muted">
                 <span className="text-accent font-semibold uppercase tracking-wider">
                   VENKAT SATISH
@@ -35,10 +35,10 @@ export function About() {
               {/* Graphic / Avatar Portrait Showcase */}
               <div className="my-auto flex flex-col items-center justify-center text-center py-8">
                 <div className="relative mb-6">
-                  <div className="h-28 w-28 sm:h-32 sm:w-32 rounded-full bg-surface-raised border border-border flex items-center justify-center text-primary font-display text-4xl font-extrabold shadow-inner">
+                  <div className="h-28 w-28 sm:h-32 sm:w-32 rounded-full glass-badge flex items-center justify-center text-primary font-display text-4xl font-extrabold shadow-inner">
                     <span>VS</span>
                   </div>
-                  <span className="absolute bottom-1 right-1 h-6 w-6 rounded-full bg-accent border-2 border-surface flex items-center justify-center text-[10px] text-white font-bold">
+                  <span className="absolute bottom-1 right-1 h-6 w-6 rounded-full bg-accent border-2 border-background flex items-center justify-center text-[10px] text-white font-bold">
                     ✓
                   </span>
                 </div>
@@ -49,7 +49,7 @@ export function About() {
                 <p className="text-xs font-mono text-muted mt-1 max-w-xs">
                   KL University · B.Tech CSE (Cyber &amp; Blockchain)
                 </p>
-                <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-border px-3.5 py-1 text-xs font-mono text-secondary bg-surface-raised">
+                <div className="mt-4 inline-flex items-center gap-2 rounded-full glass-badge px-3.5 py-1 text-xs font-mono text-secondary">
                   <span className="h-2 w-2 rounded-full bg-technical" />
                   <span>GPA {education.gpa}</span>
                 </div>

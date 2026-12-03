@@ -124,7 +124,7 @@ export function Achievements() {
               <div className="space-y-4">
                 {achievements.map((item) => (
                   <div
-                    className="flex items-start gap-3.5 rounded-xl border border-border/70 bg-surface/40 backdrop-blur-sm p-4 transition-all hover:border-accent-secondary/50 hover:bg-surface/60"
+                    className="flex items-start gap-3.5 rounded-xl border border-border/70 bg-white/30 dark:bg-white/[0.04] backdrop-blur-sm p-4 transition-all hover:border-accent-secondary/50 hover:bg-white/45 dark:hover:bg-white/[0.08]"
                     key={item.id}
                   >
                     <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-amber-400/15 text-amber-400 font-bold text-xs">
@@ -166,7 +166,7 @@ export function Achievements() {
               <div className="space-y-3.5">
                 {certifications.map((cert) => (
                   <div
-                    className="flex items-center justify-between gap-3 rounded-xl border border-border/70 bg-surface/40 backdrop-blur-sm p-3.5 transition-all hover:border-accent-secondary/50"
+                    className="flex items-center justify-between gap-3 rounded-xl border border-border/70 bg-white/30 dark:bg-white/[0.04] backdrop-blur-sm p-3.5 transition-all hover:border-accent-secondary/50 hover:bg-white/45 dark:hover:bg-white/[0.08]"
                     key={cert.id}
                   >
                     <div>

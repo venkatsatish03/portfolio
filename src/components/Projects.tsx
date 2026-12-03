@@ -1,6 +1,7 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { projects, type ProjectItem } from '@/data/portfolioData'
+import { useSmoothScroll } from '@/context/smoothScrollContext'
 
 interface ProjectDetailMeta {
   readonly index: string
@@ -111,6 +112,17 @@ export function Projects() {
     null,
   )
   const [showAll, setShowAll] = useState(false)
+  const { stopScroll, startScroll } = useSmoothScroll()
+
+  useEffect(() => {
+    if (selectedProject) {
+      stopScroll()
+      return () => {
+        startScroll()
+      }
+    }
+    return undefined
+  }, [selectedProject, stopScroll, startScroll])
 
   // Primary 3 featured projects matching the screenshot asymmetric grid
   const featuredProjects = projects.slice(0, 3)
@@ -427,10 +439,14 @@ export function Projects() {
         {/* Project Detail Modal */}
         <AnimatePresence>
           {selectedProject && (
-            <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-md">
+            <div
+              className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-md"
+              data-lenis-prevent
+            >
               <motion.div
                 animate={{ opacity: 1, scale: 1 }}
-                className="relative max-w-2xl w-full rounded-3xl glass-panel p-6 sm:p-8 shadow-2xl text-primary max-h-[85vh] overflow-y-auto"
+                className="relative max-w-2xl w-full rounded-3xl glass-panel bg-[#f6f2ec]/92 dark:bg-[#111116]/90 p-6 sm:p-8 shadow-2xl text-primary max-h-[85vh] overflow-y-auto"
+                data-lenis-prevent
                 exit={{ opacity: 0, scale: 0.95 }}
                 initial={{ opacity: 0, scale: 0.95 }}
               >

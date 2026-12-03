@@ -1,15 +1,18 @@
 import { motion } from 'framer-motion'
 import { personal } from '@/data/portfolioData'
+import { useSmoothScroll } from '@/context/smoothScrollContext'
 
 export function Footer() {
+  const { scrollTo } = useSmoothScroll()
+
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' })
+    scrollTo(0)
   }
 
   return (
-    <footer className="border-t border-white/10 bg-[#0E0E0E] text-[#8E8E96] py-8 px-6 sm:px-8 lg:px-12">
+    <footer className="border-t border-white/12 bg-[#0E0E0E]/68 backdrop-blur-lg text-[#B4B4C0] py-6 px-6 sm:px-8 lg:px-12">
       <div className="mx-auto max-w-7xl flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono">
-        <p className="text-[#8E8E96]">
+        <p className="text-[#B4B4C0]">
           © {new Date().getFullYear()} {personal.fullName}. All rights reserved.
         </p>
 

@@ -68,34 +68,34 @@ export function Contact() {
 
   return (
     <section
-      className="bg-[#0E0E0E] text-[#F5F5F5] pt-24 pb-16 sm:pt-32 sm:pb-20 transition-colors"
+      className="contact-stage-scrim text-[#F5F5F5] min-h-[calc(100vh-76px)] flex flex-col justify-center pt-20 pb-8 sm:pt-24 sm:pb-10 transition-colors"
       id="contact"
     >
       <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12">
         {/* Top Kicker matching image */}
-        <div className="editorial-tag text-accent font-mono text-xs uppercase tracking-widest mb-10">
+        <div className="editorial-tag text-accent font-mono text-xs uppercase tracking-widest mb-4">
           08 / CONTACT
         </div>
 
-        {/* Giant Editorial Headline */}
-        <div className="max-w-4xl">
-          <h2 className="editorial-title text-5xl sm:text-6xl md:text-7xl lg:text-[5.5rem] font-extrabold tracking-tight leading-[1.0] text-white">
+        {/* Giant Editorial Headline constrained left so hero wave shines center-right */}
+        <div className="max-w-lg lg:max-w-[500px]">
+          <h2 className="editorial-title text-4xl sm:text-5xl xl:text-[3.25rem] font-extrabold tracking-tight leading-[1.04] text-white">
             Have a good idea?
             <br />
             <span className="text-accent">Let's make it real.</span>
           </h2>
 
           {/* Subtext */}
-          <p className="mt-8 text-base sm:text-xl text-[#9E9EA6] max-w-2xl leading-relaxed">
+          <p className="mt-4 text-sm sm:text-base text-[#D4D4DC] max-w-md leading-relaxed">
             I'm currently available for Software Engineering, Security, and
             Blockchain roles. Whether you have an open position, an ambitious
             project, or a technical inquiry, let's talk.
           </p>
 
           {/* Giant Email CTA */}
-          <div className="mt-10 flex flex-wrap items-center gap-4">
+          <div className="mt-6 flex flex-wrap items-center gap-3">
             <a
-              className="group inline-flex items-center gap-2 text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-white hover:text-accent transition-colors"
+              className="group inline-flex items-center gap-2 text-lg sm:text-xl md:text-2xl font-bold tracking-tight text-white hover:text-accent transition-colors"
               href={`mailto:${personal.email}`}
             >
               <span className="border-b-2 border-white/40 group-hover:border-accent transition-colors pb-1">
@@ -108,7 +108,7 @@ export function Contact() {
 
             <button
               aria-label="Copy email address"
-              className="rounded-full border border-white/20 bg-white/5 px-4 py-2 text-xs font-mono text-[#A0A0A0] hover:text-white hover:border-white/40 transition-colors"
+              className="rounded-full border border-white/25 bg-white/10 px-4 py-2 text-xs font-mono text-[#D4D4DC] hover:text-white hover:border-white/50 transition-colors"
               onClick={handleCopyEmail}
               type="button"
             >
@@ -117,7 +117,7 @@ export function Contact() {
           </div>
 
           {/* Action Row */}
-          <div className="mt-10 flex flex-wrap items-center gap-6">
+          <div className="mt-7 flex flex-wrap items-center gap-6">
             <button
               className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-xs font-bold uppercase tracking-wider text-white hover:bg-white hover:text-black transition-all duration-200"
               onClick={() => setShowDirectForm(!showDirectForm)}
@@ -130,7 +130,7 @@ export function Contact() {
             </button>
 
             <a
-              className="text-xs font-mono text-[#8E8E96] hover:text-white transition-colors"
+              className="text-xs font-mono text-[#B4B4C0] hover:text-white transition-colors"
               href={`tel:${personal.phone.replaceAll('-', '')}`}
             >
               Phone: {personal.phone}
@@ -237,7 +237,7 @@ export function Contact() {
         </AnimatePresence>
 
         {/* Footer Meta Row matching reference screenshot */}
-        <div className="mt-24 pt-10 border-t border-white/15 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 text-xs font-mono text-[#8E8E96]">
+        <div className="mt-10 pt-5 border-t border-white/15 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 text-xs font-mono text-[#B4B4C0]">
           {/* Location & Live Clock */}
           <div className="flex flex-wrap items-center gap-3">
             <span className="flex items-center gap-2">

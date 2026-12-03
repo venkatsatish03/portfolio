@@ -1,7 +1,7 @@
 import { type MouseEvent, useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ThemeToggle } from '@/components/common/ThemeToggle'
 import { personal } from '@/data/portfolioData'
+import { useSmoothScroll } from '@/context/smoothScrollContext'
 import { navLinks, type NavLinkId } from './navData'
 
 function MenuIcon({ isOpen }: { isOpen: boolean }) {
@@ -27,13 +27,17 @@ function MenuIcon({ isOpen }: { isOpen: boolean }) {
 }
 
 export function Navbar() {
-  const [activeLink, setActiveLink] = useState<NavLinkId>('about')
+  const [activeLink, setActiveLink] = useState<NavLinkId | null>(null)
   const [isScrolled, setIsScrolled] = useState(false)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
+  const { scrollTo } = useSmoothScroll()
 
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20)
+      if (window.scrollY < 160) {
+        setActiveLink(null)
+      }
     }
 
     handleScroll()
@@ -48,10 +52,13 @@ export function Navbar() {
 
     if (sections.length === 0) return
 
+    const heroSection = document.getElementById('hero')
     const observer = new IntersectionObserver(
       (entries) => {
         const visibleEntry = entries.find((entry) => entry.isIntersecting)
-        if (visibleEntry?.target.id) {
+        if (visibleEntry?.target.id === 'hero') {
+          setActiveLink(null)
+        } else if (visibleEntry?.target.id) {
           setActiveLink(visibleEntry.target.id as NavLinkId)
         }
       },
@@ -61,6 +68,7 @@ export function Navbar() {
       },
     )
 
+    if (heroSection) observer.observe(heroSection)
     sections.forEach((section) => observer.observe(section))
     return () => observer.disconnect()
   }, [])
@@ -75,7 +83,7 @@ export function Navbar() {
 
     if (targetSection) {
       event.preventDefault()
-      targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      scrollTo(targetSection)
     }
   }
 
@@ -84,10 +92,11 @@ export function Navbar() {
 
     return (
       <a
-        className={`relative px-4 py-1.5 text-xs font-semibold tracking-wider uppercase transition-colors duration-200 ${isActive
-          ? 'text-primary font-bold'
-          : 'text-secondary hover:text-primary'
-          }`}
+        className={`relative px-4 py-1.5 text-xs font-semibold tracking-wider uppercase transition-colors duration-200 ${
+          isActive
+            ? 'text-primary font-bold'
+            : 'text-secondary hover:text-primary'
+        }`}
         href={`#${id}`}
         onClick={(event) => handleNavClick(id, event)}
       >
@@ -105,13 +114,13 @@ export function Navbar() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${isScrolled ? 'py-3' : 'py-6 bg-transparent'
-        }`}
+      className={`fixed inset-x-0 top-0 z-50 bg-transparent transition-all duration-300 ${
+        isScrolled ? 'py-3.5' : 'py-6'
+      }`}
     >
       <nav
         aria-label="Primary navigation"
-        className={`mx-auto flex max-w-7xl items-center justify-between px-6 sm:px-8 lg:px-12 transition-all duration-300 ${isScrolled ? 'glass-nav rounded-2xl py-3 shadow-lg' : ''
-          }`}
+        className="mx-auto flex max-w-7xl items-center justify-between bg-transparent px-6 sm:px-8 lg:px-12 transition-all duration-300 [text-shadow:0_2px_12px_rgba(0,0,0,0.8)]"
       >
         {/* Brand / Logo */}
         <a
@@ -121,7 +130,7 @@ export function Navbar() {
             const heroSection = document.getElementById('hero')
             if (heroSection) {
               event.preventDefault()
-              heroSection.scrollIntoView({ behavior: 'smooth', block: 'start' })
+              scrollTo(0)
             }
           }}
         >
@@ -150,19 +159,17 @@ export function Navbar() {
             <span className="text-accent">↗</span>
           </a>
           <a
-            className="inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-xs font-bold tracking-wide uppercase text-background transition-all hover:bg-accent hover:text-white"
+            className="inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-xs font-bold tracking-wide uppercase text-background transition-all hover:bg-accent hover:text-white [text-shadow:none]"
             href="#contact"
             onClick={(event) => handleNavClick('contact', event)}
           >
             <span>Let's Talk</span>
             <span className="text-xs">↗</span>
           </a>
-          <ThemeToggle />
         </div>
 
-        {/* Mobile Actions & Hamburger */}
-        <div className="flex items-center gap-2 md:hidden">
-          <ThemeToggle />
+        {/* Mobile Hamburger */}
+        <div className="flex items-center md:hidden">
           <button
             aria-expanded={isMobileMenuOpen}
             aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
@@ -189,10 +196,11 @@ export function Navbar() {
             <div className="flex flex-col gap-2">
               {navLinks.map(({ id, label }) => (
                 <a
-                  className={`flex items-center justify-between rounded-xl px-4 py-3 text-sm font-medium transition-colors ${activeLink === id
-                    ? 'bg-accent-secondary/15 text-accent-secondary font-semibold'
-                    : 'text-secondary hover:bg-surface hover:text-primary'
-                    }`}
+                  className={`flex items-center justify-between rounded-xl px-4 py-3 text-sm font-medium transition-colors ${
+                    activeLink === id
+                      ? 'bg-accent-secondary/15 text-accent-secondary font-semibold'
+                      : 'text-secondary hover:bg-surface hover:text-primary'
+                  }`}
                   href={`#${id}`}
                   key={id}
                   onClick={(event) => handleNavClick(id, event)}

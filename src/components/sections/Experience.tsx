@@ -105,10 +105,10 @@ export function Experience() {
                       </div>
 
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="inline-flex rounded-full border border-border bg-surface-raised px-3 py-1 text-xs font-mono text-secondary">
+                        <span className="inline-flex rounded-full glass-badge px-3 py-1 text-xs font-mono text-secondary">
                           {exp.duration}
                         </span>
-                        <span className="inline-flex rounded-full border border-border/80 bg-surface px-3 py-1 text-xs font-mono text-muted">
+                        <span className="inline-flex rounded-full glass-badge px-3 py-1 text-xs font-mono text-muted">
                           {exp.type}
                         </span>
                       </div>
@@ -132,7 +132,7 @@ export function Experience() {
                       <div className="mt-6 pt-5 border-t border-border/50 flex flex-wrap gap-2">
                         {tags.map((tag) => (
                           <span
-                            className="rounded-md border border-border/60 bg-surface-raised px-2.5 py-1 font-mono text-xs text-secondary transition-colors hover:border-accent/40 hover:text-primary"
+                            className="rounded-md glass-badge px-2.5 py-1 font-mono text-xs text-secondary transition-colors hover:border-accent/40 hover:text-primary"
                             key={tag}
                           >
                             #{tag}
