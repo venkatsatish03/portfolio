@@ -41,6 +41,16 @@ export function ScrollScrubVideo() {
     let objectUrl: string | null = null
     let iosPrimed = false
 
+    const updateFocalPoint = (progress: number) => {
+      const aspect = window.innerWidth / Math.max(1, window.innerHeight)
+      // On narrow/portrait viewports, pan focal anchor from right-seated desk (74%) to wave (51%)
+      const xPct = aspect < 1.1 ? 74 - progress * 22 : 50
+      const yPct = aspect > 1.85 ? 20 : 24
+      canvas.style.objectPosition = `${xPct.toFixed(1)}% ${yPct}%`
+    }
+
+    updateFocalPoint(latestProgress)
+
     const getMaxSeekTime = () => {
       if (!Number.isFinite(video.duration) || video.duration <= 0) return 0
       return Math.max(0, video.duration - END_FRAME_GUARD_SECONDS)
@@ -138,6 +148,11 @@ export function ScrollScrubVideo() {
         // Keep streaming directly from VIDEO_SRC fallback if fetch is interrupted.
       })
 
+    const handleResize = () => {
+      updateFocalPoint(latestProgress)
+    }
+    window.addEventListener('resize', handleResize, { passive: true })
+
     const trigger = ScrollTrigger.create({
       trigger: document.documentElement,
       start: 'top top',
@@ -146,6 +161,7 @@ export function ScrollScrubVideo() {
       invalidateOnRefresh: true,
       onUpdate: (self) => {
         latestProgress = self.progress
+        updateFocalPoint(self.progress)
         dispatchSeekIfNeeded()
       },
     })
@@ -154,6 +170,7 @@ export function ScrollScrubVideo() {
       isDisposed = true
       abortController.abort()
       trigger.kill()
+      window.removeEventListener('resize', handleResize)
       window.removeEventListener('touchstart', primeTouchDecode)
       video.removeEventListener('loadedmetadata', handleLoadedMetadata)
       video.removeEventListener('loadeddata', handleLoadedData)
@@ -173,7 +190,7 @@ export function ScrollScrubVideo() {
       {/* Opening Frame Fallback & Reduced Motion Anchor */}
       <img
         alt=""
-        className="h-full w-full object-cover object-[62%_25%] md:object-[center_24%]"
+        className="h-full w-full object-cover object-[74%_24%] md:object-[center_24%]"
         decoding="async"
         src={POSTER_SRC}
       />
@@ -193,7 +210,7 @@ export function ScrollScrubVideo() {
           />
 
           <canvas
-            className={`absolute inset-0 h-full w-full object-cover object-[62%_25%] md:object-[center_24%] transition-opacity duration-300 ${
+            className={`absolute inset-0 h-full w-full object-cover object-[74%_24%] md:object-[center_24%] transition-opacity duration-300 ${
               isFrameReady ? 'opacity-100' : 'opacity-0'
             }`}
             height={FRAME_HEIGHT}

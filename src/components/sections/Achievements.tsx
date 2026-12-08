@@ -28,12 +28,15 @@ const itemVariants: Variants = {
 }
 
 export function Achievements() {
+  const [codeChefScore, codeChefTier] =
+    competitiveProgramming.codeChef.split(' (')
+
   return (
     <section
-      className="py-24 sm:py-32 border-t border-border/70"
+      className="portfolio-section border-t border-border/70"
       id="achievements"
     >
-      <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12">
+      <div className="portfolio-container">
         <motion.div
           initial="hidden"
           variants={containerVariants}
@@ -41,22 +44,22 @@ export function Achievements() {
           whileInView="visible"
         >
           {/* Header */}
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-4">
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 sm:mb-16 gap-4">
             <div className="editorial-tag">
               05 / RECOGNITION &amp; CODING TRACK RECORD
             </div>
-            <h2 className="editorial-title text-4xl sm:text-5xl lg:text-6xl font-extrabold text-primary text-left md:text-right">
+            <h2 className="editorial-section-title font-extrabold text-primary text-left md:text-right">
               Milestones &amp; impact.
             </h2>
           </div>
 
           {/* 1. Competitive Programming Stats Ribbon */}
           <motion.div
-            className="grid grid-cols-2 gap-4 lg:grid-cols-4 mb-12"
+            className="grid grid-cols-1 min-[360px]:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 mb-10 sm:mb-12"
             variants={itemVariants}
           >
-            <div className="rounded-2xl glass-card p-6 text-center">
-              <div className="font-mono text-3xl sm:text-4xl font-extrabold text-primary">
+            <div className="flex flex-col items-center justify-center rounded-2xl glass-card p-4 sm:p-6 text-center min-w-0">
+              <div className="font-mono fluid-stat-value font-extrabold text-primary">
                 {competitiveProgramming.totalProblems}
               </div>
               <p className="mt-1 font-mono text-xs font-semibold text-accent uppercase tracking-wider">
@@ -64,8 +67,8 @@ export function Achievements() {
               </p>
             </div>
 
-            <div className="rounded-2xl glass-card p-6 text-center">
-              <div className="font-mono text-3xl sm:text-4xl font-extrabold text-primary">
+            <div className="flex flex-col items-center justify-center rounded-2xl glass-card p-4 sm:p-6 text-center min-w-0">
+              <div className="font-mono fluid-stat-value font-extrabold text-primary">
                 {competitiveProgramming.leetCodeRating}
               </div>
               <p className="mt-1 font-mono text-xs font-semibold text-muted uppercase tracking-wider">
@@ -73,17 +76,22 @@ export function Achievements() {
               </p>
             </div>
 
-            <div className="rounded-2xl glass-card p-6 text-center">
-              <div className="font-mono text-3xl sm:text-4xl font-extrabold text-primary">
-                {competitiveProgramming.codeChef}
+            <div className="flex flex-col items-center justify-center rounded-2xl glass-card p-4 sm:p-6 text-center min-w-0">
+              <div className="font-mono fluid-stat-value font-extrabold text-primary flex flex-wrap items-baseline justify-center gap-x-1.5 leading-tight">
+                <span>{codeChefScore}</span>
+                {codeChefTier && (
+                  <span className="text-[0.65em] font-semibold text-secondary whitespace-nowrap">
+                    ({codeChefTier}
+                  </span>
+                )}
               </div>
               <p className="mt-1 font-mono text-xs font-semibold text-muted uppercase tracking-wider">
                 CodeChef Rating
               </p>
             </div>
 
-            <div className="rounded-2xl glass-card p-6 text-center">
-              <div className="font-mono text-3xl sm:text-4xl font-extrabold text-primary">
+            <div className="flex flex-col items-center justify-center rounded-2xl glass-card p-4 sm:p-6 text-center min-w-0">
+              <div className="font-mono fluid-stat-value font-extrabold text-primary">
                 {competitiveProgramming.contests}
               </div>
               <p className="mt-1 font-mono text-xs font-semibold text-muted uppercase tracking-wider">
@@ -93,10 +101,10 @@ export function Achievements() {
           </motion.div>
 
           {/* 2. Bento Grid: Honors & Competitions */}
-          <div className="grid gap-6 lg:grid-cols-12 mb-12">
+          <div className="grid gap-6 lg:grid-cols-12">
             {/* Honors Card (7 Cols) */}
             <motion.div
-              className="lg:col-span-7 rounded-2xl glass-panel p-6 sm:p-8"
+              className="min-w-0 lg:col-span-7 rounded-2xl glass-panel p-5 sm:p-8"
               variants={itemVariants}
             >
               <div className="flex items-center justify-between border-b border-border/60 pb-4 mb-6">
@@ -140,7 +148,7 @@ export function Achievements() {
 
             {/* Industry Certifications (5 Cols) */}
             <motion.div
-              className="lg:col-span-5 rounded-2xl glass-panel p-6 sm:p-8"
+              className="min-w-0 lg:col-span-5 rounded-2xl glass-panel p-5 sm:p-8"
               variants={itemVariants}
             >
               <div className="flex items-center justify-between border-b border-border/60 pb-4 mb-6">

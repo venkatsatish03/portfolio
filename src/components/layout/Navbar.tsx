@@ -73,6 +73,17 @@ export function Navbar() {
     return () => observer.disconnect()
   }, [])
 
+  useEffect(() => {
+    if (!isMobileMenuOpen) return
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setIsMobileMenuOpen(false)
+      }
+    }
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [isMobileMenuOpen])
+
   const handleNavClick = (
     id: NavLinkId,
     event: MouseEvent<HTMLAnchorElement>,
@@ -92,7 +103,7 @@ export function Navbar() {
 
     return (
       <a
-        className={`relative px-4 py-1.5 text-xs font-semibold tracking-wider uppercase transition-colors duration-200 ${
+        className={`relative px-[clamp(0.45rem,0.9vw,0.95rem)] py-1.5 text-xs font-semibold tracking-wider uppercase whitespace-nowrap transition-colors duration-200 ${
           isActive
             ? 'text-primary font-bold'
             : 'text-secondary hover:text-primary'
@@ -115,16 +126,16 @@ export function Navbar() {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 bg-transparent transition-all duration-300 ${
-        isScrolled ? 'py-3.5' : 'py-6'
+        isScrolled ? 'py-3 sm:py-3.5' : 'py-4 sm:py-6'
       }`}
     >
       <nav
         aria-label="Primary navigation"
-        className="mx-auto flex max-w-7xl items-center justify-between bg-transparent px-6 sm:px-8 lg:px-12 transition-all duration-300 [text-shadow:0_2px_12px_rgba(0,0,0,0.8)]"
+        className="portfolio-container flex items-center justify-between gap-3 bg-transparent transition-all duration-300 [text-shadow:0_2px_12px_rgba(0,0,0,0.8)]"
       >
         {/* Brand / Logo */}
         <a
-          className="group flex items-center gap-2 font-display text-xl sm:text-2xl font-extrabold tracking-tighter text-primary transition-colors"
+          className="group flex shrink-0 items-center gap-2 font-display text-xl sm:text-2xl font-extrabold tracking-tighter text-primary transition-colors"
           href="#hero"
           onClick={(event) => {
             const heroSection = document.getElementById('hero')
@@ -139,17 +150,17 @@ export function Navbar() {
         </a>
 
         {/* Desktop Navigation Links */}
-        <div className="hidden items-center gap-2 md:flex">
+        <div className="hidden items-center gap-[clamp(0.15rem,0.8vw,0.65rem)] lg:flex">
           {navLinks.map(({ id, label }) => (
             <span key={id}>{renderNavLink(id, label)}</span>
           ))}
         </div>
 
         {/* Desktop Actions */}
-        <div className="hidden items-center gap-4 md:flex">
+        <div className="hidden shrink-0 items-center gap-3 xl:gap-4 lg:flex">
           <a
             aria-label="Download Venkat Satish's Resume (PDF)"
-            className="inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-wider text-secondary hover:text-primary transition-colors"
+            className="inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-wider text-secondary hover:text-primary whitespace-nowrap transition-colors"
             download="Venkat_Satish_Resume.pdf"
             href={personal.resume}
             rel="noreferrer"
@@ -159,7 +170,7 @@ export function Navbar() {
             <span className="text-accent">↗</span>
           </a>
           <a
-            className="inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-xs font-bold tracking-wide uppercase text-background transition-all hover:bg-accent hover:text-white [text-shadow:none]"
+            className="inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-xs font-bold tracking-wide uppercase whitespace-nowrap text-background transition-all hover:bg-accent hover:text-white [text-shadow:none]"
             href="#contact"
             onClick={(event) => handleNavClick('contact', event)}
           >
@@ -168,8 +179,8 @@ export function Navbar() {
           </a>
         </div>
 
-        {/* Mobile Hamburger */}
-        <div className="flex items-center md:hidden">
+        {/* Mobile / Tablet Hamburger */}
+        <div className="flex items-center lg:hidden">
           <button
             aria-expanded={isMobileMenuOpen}
             aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
@@ -182,13 +193,14 @@ export function Navbar() {
         </div>
       </nav>
 
-      {/* Mobile Drawer */}
+      {/* Mobile / Tablet Drawer */}
       <AnimatePresence>
         {isMobileMenuOpen && (
           <motion.div
             animate={{ opacity: 1, y: 0, height: 'auto' }}
             aria-label="Mobile navigation drawer"
-            className="overflow-hidden mx-4 mt-2 rounded-2xl glass-panel px-6 py-6 shadow-2xl md:hidden"
+            className="overflow-y-auto max-h-[calc(100dvh-5rem)] mx-4 sm:mx-6 mt-2 rounded-2xl border border-white/15 bg-[#0c0d11]/95 backdrop-blur-2xl px-5 py-5 shadow-2xl lg:hidden"
+            data-lenis-prevent
             exit={{ opacity: 0, y: -10, height: 0 }}
             initial={{ opacity: 0, y: -10, height: 0 }}
             transition={{ duration: 0.25, ease: 'easeInOut' }}
@@ -221,7 +233,7 @@ export function Navbar() {
                   Open to Opportunities
                 </span>
               </div>
-              <div className="grid grid-cols-2 gap-2">
+              <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,8.5rem),1fr))] gap-2">
                 <a
                   className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-accent-secondary/50 bg-accent-secondary/10 px-4 py-2.5 text-xs font-semibold text-accent-secondary shadow-soft transition-colors hover:bg-accent-secondary hover:text-background text-center"
                   download="Venkat_Satish_Resume.pdf"

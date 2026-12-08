@@ -250,12 +250,12 @@ function StatCard({
   suffix?: string
 }) {
   return (
-    <div className="rounded-2xl glass-card p-6 text-center">
-      <div className="font-mono text-3xl sm:text-4xl font-extrabold text-primary animate-count-up">
+    <div className="min-w-0 rounded-2xl glass-card p-4 sm:p-6 text-center">
+      <div className="font-mono fluid-stat-value font-extrabold text-primary animate-count-up">
         {value}
         {suffix}
       </div>
-      <p className="mt-1 font-mono text-xs font-semibold text-accent uppercase tracking-wider">
+      <p className="mt-1 font-mono text-[11px] sm:text-xs font-semibold text-accent uppercase tracking-wider">
         {label}
       </p>
     </div>
@@ -307,9 +307,14 @@ function HeatmapGrid({ contributions }: { contributions: ContributionDay[] }) {
         .closest('.heatmap-container')
         ?.getBoundingClientRect()
       if (parentRect) {
+        const rawX = rect.left - parentRect.left + rect.width / 2
+        const clampedX = Math.min(
+          Math.max(rawX, 85),
+          Math.max(85, parentRect.width - 85),
+        )
         setTooltip({
           day,
-          x: rect.left - parentRect.left + rect.width / 2,
+          x: clampedX,
           y: rect.top - parentRect.top - 8,
         })
       }
@@ -433,9 +438,12 @@ function HeatmapLegend() {
 function HeatmapSkeleton() {
   return (
     <div className="space-y-6">
-      <div className="grid grid-cols-3 gap-4">
+      <div className="fluid-grid-stats">
         {[1, 2, 3].map((i) => (
-          <div className="rounded-2xl glass-card p-6 animate-pulse" key={i}>
+          <div
+            className="rounded-2xl glass-card p-5 sm:p-6 animate-pulse"
+            key={i}
+          >
             <div className="h-9 w-16 mx-auto rounded bg-surface-raised" />
             <div className="h-3 w-24 mx-auto mt-3 rounded bg-surface-raised" />
           </div>
@@ -463,8 +471,11 @@ export function GitHubActivity() {
   } = useGitHubData()
 
   return (
-    <section className="py-24 sm:py-32 border-t border-border/70" id="github">
-      <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12">
+    <section
+      className="portfolio-section border-t border-border/70"
+      id="github"
+    >
+      <div className="portfolio-container">
         <motion.div
           initial="hidden"
           variants={containerVariants}
@@ -472,11 +483,11 @@ export function GitHubActivity() {
           whileInView="visible"
         >
           {/* Header */}
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-4">
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 sm:mb-16 gap-4">
             <div className="editorial-tag">
               07 / OPEN SOURCE · GITHUB ACTIVITY
             </div>
-            <h2 className="editorial-title text-4xl sm:text-5xl lg:text-6xl font-extrabold text-primary text-left md:text-right">
+            <h2 className="editorial-section-title font-extrabold text-primary text-left md:text-right">
               Built in the open.
             </h2>
           </div>
@@ -502,7 +513,7 @@ export function GitHubActivity() {
             <>
               {/* Stats Ribbon */}
               <motion.div
-                className="grid grid-cols-3 gap-4 mb-10"
+                className="fluid-grid-stats mb-8 sm:mb-10"
                 variants={itemVariants}
               >
                 <StatCard label="Repositories" value={totalRepos} />
@@ -516,13 +527,13 @@ export function GitHubActivity() {
 
               {/* Heatmap */}
               <motion.div
-                className="rounded-2xl glass-panel p-6 sm:p-8"
+                className="min-w-0 rounded-2xl glass-panel p-[clamp(1rem,2.6vw,2rem)]"
                 variants={itemVariants}
               >
-                <div className="flex items-center justify-between mb-6">
-                  <h3 className="font-mono text-sm font-bold uppercase tracking-wider text-primary flex items-center gap-2">
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-5 sm:mb-6">
+                  <h3 className="font-mono text-xs sm:text-sm font-bold uppercase tracking-wider text-primary flex items-center gap-2">
                     <svg
-                      className="h-5 w-5 text-accent"
+                      className="h-5 w-5 shrink-0 text-accent"
                       fill="none"
                       stroke="currentColor"
                       viewBox="0 0 24 24"
@@ -534,18 +545,21 @@ export function GitHubActivity() {
                         d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
                       />
                     </svg>
-                    Activity Calendar
+                    <span>Activity Calendar</span>
                   </h3>
-                  <span className="font-mono text-xs text-muted">
-                    Year: {new Date().getFullYear()}
-                  </span>
+                  <div className="flex items-center gap-3 font-mono text-xs text-muted">
+                    <span className="md:hidden text-[10px] uppercase tracking-wider text-muted/90">
+                      Swipe →
+                    </span>
+                    <span>Year: {new Date().getFullYear()}</span>
+                  </div>
                 </div>
 
-                <div className="overflow-x-auto">
+                <div className="max-w-full overflow-x-auto pb-1">
                   <HeatmapGrid contributions={contributions} />
                 </div>
 
-                <div className="flex items-center justify-between mt-4">
+                <div className="flex flex-wrap items-center justify-between gap-3 mt-4">
                   <a
                     className="font-mono text-xs text-muted hover:text-accent transition-colors"
                     href={`https://github.com/${GITHUB_USERNAME}`}

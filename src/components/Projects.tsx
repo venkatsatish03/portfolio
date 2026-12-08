@@ -115,43 +115,62 @@ export function Projects() {
   const { stopScroll, startScroll } = useSmoothScroll()
 
   useEffect(() => {
-    if (selectedProject) {
-      stopScroll()
-      return () => {
-        startScroll()
+    if (!selectedProject) return undefined
+
+    stopScroll()
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setSelectedProject(null)
       }
     }
-    return undefined
+    window.addEventListener('keydown', handleKeyDown)
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown)
+      startScroll()
+    }
   }, [selectedProject, stopScroll, startScroll])
+
+  const openProjectOnKey = (
+    project: ProjectItem,
+    event: React.KeyboardEvent<HTMLElement>,
+  ) => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault()
+      setSelectedProject(project)
+    }
+  }
 
   // Primary 3 featured projects matching the screenshot asymmetric grid
   const featuredProjects = projects.slice(0, 3)
   const moreProjects = projects.slice(3)
 
   return (
-    <section className="py-24 sm:py-32" id="projects">
-      <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12">
+    <section className="portfolio-section" id="projects">
+      <div className="portfolio-container">
         {/* Section Header matching image */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-4">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 sm:mb-16 gap-4">
           <div className="editorial-tag">01 / SELECTED WORK</div>
-          <h2 className="editorial-title text-4xl sm:text-5xl lg:text-6xl font-extrabold text-primary text-left md:text-right">
+          <h2 className="editorial-section-title font-extrabold text-primary text-left md:text-right">
             A few things I've made.
           </h2>
         </div>
 
         {/* Asymmetric Editorial Grid matching reference image */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-10">
           {/* Left Column: Featured Large Card (OjasRaksha) */}
           {featuredProjects[0] && (
             <motion.div
-              className="lg:col-span-7 group cursor-pointer"
+              className="min-w-0 lg:col-span-7 group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-2xl"
               initial={{ opacity: 0, y: 30 }}
               onClick={() => setSelectedProject(featuredProjects[0])}
+              onKeyDown={(e) => openProjectOnKey(featuredProjects[0], e)}
+              role="button"
+              tabIndex={0}
               viewport={{ once: true }}
               whileInView={{ opacity: 1, y: 0 }}
             >
               {/* Card Image / Preview Frame */}
-              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl glass-card p-6 sm:p-8 flex flex-col justify-between">
+              <div className="relative min-h-[270px] sm:aspect-[4/3] w-full overflow-hidden rounded-2xl glass-card p-5 sm:p-8 flex flex-col justify-between">
                 {/* Top Corner Meta */}
                 <div className="flex items-center justify-between">
                   <span className="font-mono text-xs font-semibold text-accent uppercase tracking-wider">
@@ -226,17 +245,20 @@ export function Projects() {
           )}
 
           {/* Right Column: Stacked Two Cards */}
-          <div className="lg:col-span-5 flex flex-col justify-between gap-8 lg:gap-10">
+          <div className="min-w-0 lg:col-span-5 flex flex-col justify-between gap-6 sm:gap-8 lg:gap-10">
             {/* Card 2: CollabChain */}
             {featuredProjects[1] && (
               <motion.div
-                className="group cursor-pointer"
+                className="group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-2xl"
                 initial={{ opacity: 0, y: 30 }}
                 onClick={() => setSelectedProject(featuredProjects[1])}
+                onKeyDown={(e) => openProjectOnKey(featuredProjects[1], e)}
+                role="button"
+                tabIndex={0}
                 viewport={{ once: true }}
                 whileInView={{ opacity: 1, y: 0 }}
               >
-                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl glass-card p-5 sm:p-6 flex flex-col justify-between">
+                <div className="relative min-h-[210px] sm:aspect-[16/10] w-full overflow-hidden rounded-2xl glass-card p-5 sm:p-6 flex flex-col justify-between">
                   <div className="flex items-center justify-between">
                     <span className="font-mono text-xs font-semibold text-accent uppercase tracking-wider">
                       {featuredProjects[1].badge || 'Algorand Hackathon'}
@@ -300,13 +322,16 @@ export function Projects() {
             {/* Card 3: License Plate Recognition */}
             {featuredProjects[2] && (
               <motion.div
-                className="group cursor-pointer"
+                className="group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-2xl"
                 initial={{ opacity: 0, y: 30 }}
                 onClick={() => setSelectedProject(featuredProjects[2])}
+                onKeyDown={(e) => openProjectOnKey(featuredProjects[2], e)}
+                role="button"
+                tabIndex={0}
                 viewport={{ once: true }}
                 whileInView={{ opacity: 1, y: 0 }}
               >
-                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl glass-card p-5 sm:p-6 flex flex-col justify-between">
+                <div className="relative min-h-[210px] sm:aspect-[16/10] w-full overflow-hidden rounded-2xl glass-card p-5 sm:p-6 flex flex-col justify-between">
                   <div className="flex items-center justify-between">
                     <span className="font-mono text-xs font-semibold text-accent uppercase tracking-wider">
                       {featuredProjects[2].badge || 'TSAROLABS'}
@@ -370,9 +395,9 @@ export function Projects() {
         </div>
 
         {/* Expandable Section for Remaining Projects */}
-        <div className="mt-16 text-center">
+        <div className="mt-12 sm:mt-16 text-center">
           <button
-            className="inline-flex items-center gap-2 rounded-full glass-card px-6 py-3 text-xs font-bold uppercase tracking-wider text-primary hover:text-accent"
+            className="inline-flex items-center justify-center gap-2 rounded-full glass-card px-6 py-3 text-xs font-bold uppercase tracking-wider text-primary hover:text-accent max-w-full"
             onClick={() => setShowAll(!showAll)}
             type="button"
           >
@@ -388,7 +413,7 @@ export function Projects() {
           {showAll && (
             <motion.div
               animate={{ opacity: 1, height: 'auto' }}
-              className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-8 overflow-hidden"
+              className="mt-10 sm:mt-12 fluid-grid-cards overflow-hidden"
               exit={{ opacity: 0, height: 0 }}
               initial={{ opacity: 0, height: 0 }}
               transition={{ duration: 0.35 }}
@@ -397,9 +422,12 @@ export function Projects() {
                 const meta = projectMetadataMap[project.title]
                 return (
                   <div
-                    className="group cursor-pointer rounded-2xl glass-card p-6 flex flex-col justify-between"
+                    className="group min-w-0 cursor-pointer rounded-2xl glass-card p-5 sm:p-6 flex flex-col justify-between focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                     key={project.title}
                     onClick={() => setSelectedProject(project)}
+                    onKeyDown={(e) => openProjectOnKey(project, e)}
+                    role="button"
+                    tabIndex={0}
                   >
                     <div>
                       <div className="flex items-center justify-between text-xs font-mono text-muted mb-4">
@@ -440,18 +468,25 @@ export function Projects() {
         <AnimatePresence>
           {selectedProject && (
             <div
-              className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-md"
+              aria-modal="true"
+              className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-md"
               data-lenis-prevent
+              onClick={(e) => {
+                if (e.target === e.currentTarget) {
+                  setSelectedProject(null)
+                }
+              }}
+              role="dialog"
             >
               <motion.div
                 animate={{ opacity: 1, scale: 1 }}
-                className="relative max-w-2xl w-full rounded-3xl glass-panel bg-[#f6f2ec]/92 dark:bg-[#111116]/90 p-6 sm:p-8 shadow-2xl text-primary max-h-[85vh] overflow-y-auto"
+                className="relative max-w-2xl w-full rounded-3xl glass-panel bg-[#111116]/90 p-[clamp(1.125rem,3.5vw,2rem)] shadow-2xl text-primary max-h-[90dvh] overflow-y-auto"
                 data-lenis-prevent
                 exit={{ opacity: 0, scale: 0.95 }}
                 initial={{ opacity: 0, scale: 0.95 }}
               >
-                <div className="flex items-center justify-between pb-4 border-b border-border/60">
-                  <div className="flex items-center gap-3">
+                <div className="flex items-start sm:items-center justify-between gap-3 pb-4 border-b border-border/60">
+                  <div className="flex items-center gap-3 min-w-0">
                     {selectedProject.logoUrl && (
                       <div className="h-12 w-12 rounded-xl border border-border/80 flex items-center justify-center overflow-hidden flex-shrink-0 shadow-sm bg-surface">
                         <img
@@ -461,18 +496,18 @@ export function Projects() {
                         />
                       </div>
                     )}
-                    <div>
-                      <span className="text-xs font-mono text-accent font-semibold uppercase">
+                    <div className="min-w-0">
+                      <span className="text-xs font-mono text-accent font-semibold uppercase break-words">
                         {projectMetadataMap[selectedProject.title]?.category}
                       </span>
-                      <h3 className="text-2xl font-bold text-primary mt-1">
+                      <h3 className="text-xl sm:text-2xl font-bold text-primary mt-1">
                         {selectedProject.title}
                       </h3>
                     </div>
                   </div>
                   <button
                     aria-label="Close modal"
-                    className="h-9 w-9 rounded-full border border-border flex items-center justify-center text-muted hover:text-primary hover:border-primary transition-colors text-lg"
+                    className="h-10 w-10 shrink-0 rounded-full border border-border flex items-center justify-center text-muted hover:text-primary hover:border-primary transition-colors text-lg"
                     onClick={() => setSelectedProject(null)}
                     type="button"
                   >

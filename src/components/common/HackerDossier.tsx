@@ -128,7 +128,7 @@ export function HackerDossier({
   return (
     <motion.div
       animate={{ opacity: 1, y: 0, scale: 1 }}
-      className="relative mt-6 overflow-hidden rounded-xl border border-emerald-500/40 bg-[#050806]/90 backdrop-blur-xl shadow-[0_0_35px_rgba(16,185,129,0.18),_inset_0_1px_0_rgba(52,211,153,0.15)] font-mono text-xs selection:bg-emerald-500 selection:text-black"
+      className="relative mt-6 w-full max-w-full overflow-hidden rounded-xl border border-emerald-500/40 bg-[#050806]/90 backdrop-blur-xl shadow-[0_0_35px_rgba(16,185,129,0.18),_inset_0_1px_0_rgba(52,211,153,0.15)] font-mono text-xs selection:bg-emerald-500 selection:text-black"
       exit={{ opacity: 0, y: -8, scale: 0.98 }}
       initial={{ opacity: 0, y: 12, scale: 0.98 }}
       transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
@@ -146,7 +146,7 @@ export function HackerDossier({
       />
 
       {/* Terminal Window Header Bar */}
-      <div className="relative z-20 flex flex-wrap items-center justify-between border-b border-emerald-500/25 bg-[#080d0a]/90 px-4 py-2.5 backdrop-blur-sm">
+      <div className="relative z-20 flex flex-wrap items-center justify-between gap-2 border-b border-emerald-500/25 bg-[#080d0a]/90 px-3 sm:px-4 py-2.5 backdrop-blur-sm">
         {/* Left: Window Dots & Title */}
         <div className="flex items-center gap-2.5">
           <div className="flex items-center gap-1.5">
@@ -231,9 +231,9 @@ export function HackerDossier({
       </div>
 
       {/* Terminal Content Area */}
-      <div className="relative z-20 p-4 sm:p-5 overflow-x-auto min-h-[285px]">
+      <div className="relative z-20 p-3.5 sm:p-5 overflow-x-auto min-h-[240px] sm:min-h-[285px]">
         {/* Terminal Command Line prompt */}
-        <div className="mb-3 flex items-center gap-2 text-[11px] text-emerald-600/90 select-none">
+        <div className="mb-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-emerald-600/90 select-none">
           <span className="text-emerald-400 font-bold">$</span>
           <span className="text-emerald-300">cat</span>
           <span className="text-emerald-500">satish_dossier.ts</span>
@@ -241,7 +241,7 @@ export function HackerDossier({
         </div>
 
         {/* Typed Code Output */}
-        <pre className="text-[11.5px] sm:text-[12px] leading-relaxed font-mono hacker-text-glow">
+        <pre className="text-[11px] sm:text-[12px] leading-relaxed font-mono whitespace-pre-wrap break-words sm:whitespace-pre hacker-text-glow">
           {tokens.map((token, i) => {
             if (typedLength <= token.start) return null
 

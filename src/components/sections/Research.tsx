@@ -40,7 +40,7 @@ function PublicationCard({ paper }: { paper: PublicationItem }) {
 
   return (
     <motion.article
-      className="rounded-3xl glass-panel p-6 sm:p-8 lg:p-10 relative overflow-hidden transition-all duration-300 hover:border-accent/40"
+      className="min-w-0 rounded-3xl glass-panel p-[clamp(1.125rem,3vw,2.5rem)] relative overflow-hidden transition-all duration-300 hover:border-accent/40"
       variants={itemVariants}
     >
       {/* Subtle background glow */}
@@ -92,7 +92,7 @@ function PublicationCard({ paper }: { paper: PublicationItem }) {
       </p>
 
       {/* Paper Title */}
-      <h3 className="editorial-title text-2xl sm:text-3xl font-bold text-primary leading-tight mb-5">
+      <h3 className="editorial-title text-[clamp(1.25rem,1rem+1.35vw,1.9rem)] font-bold text-primary leading-tight mb-5">
         {paper.title}
       </h3>
 
@@ -274,7 +274,7 @@ function PublicationCard({ paper }: { paper: PublicationItem }) {
       {showBibtex && (
         <motion.div
           animate={{ opacity: 1, height: 'auto' }}
-          className="mt-4 overflow-hidden rounded-xl border border-border/70 bg-black/60 p-4 font-mono text-xs text-zinc-300"
+          className="mt-4 min-w-0 max-w-full overflow-hidden rounded-xl border border-border/70 bg-black/60 p-3.5 sm:p-4 font-mono text-xs text-zinc-300"
           initial={{ opacity: 0, height: 0 }}
         >
           <div className="flex items-center justify-between pb-2 mb-2 border-b border-white/10 text-muted">
@@ -287,7 +287,7 @@ function PublicationCard({ paper }: { paper: PublicationItem }) {
               {copiedBibtex ? 'Copied' : 'Copy'}
             </button>
           </div>
-          <pre className="overflow-x-auto text-[11px] leading-relaxed">
+          <pre className="max-w-full overflow-x-auto text-[11px] leading-relaxed">
             {paper.bibtex}
           </pre>
         </motion.div>
@@ -298,8 +298,11 @@ function PublicationCard({ paper }: { paper: PublicationItem }) {
 
 export function Research() {
   return (
-    <section className="py-24 sm:py-32 border-t border-border/70" id="research">
-      <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12">
+    <section
+      className="portfolio-section border-t border-border/70"
+      id="research"
+    >
+      <div className="portfolio-container">
         <motion.div
           initial="hidden"
           variants={containerVariants}
@@ -307,16 +310,16 @@ export function Research() {
           whileInView="visible"
         >
           {/* Header matching portfolio editorial pattern */}
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-4">
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 sm:mb-16 gap-4">
             <div className="editorial-tag">
               06 / RESEARCH &amp; PUBLICATIONS
             </div>
-            <h2 className="editorial-title text-4xl sm:text-5xl lg:text-6xl font-extrabold text-primary text-left md:text-right">
+            <h2 className="editorial-section-title font-extrabold text-primary text-left md:text-right">
               Scientific &amp; patent work.
             </h2>
           </div>
 
-          <p className="max-w-3xl text-base sm:text-lg text-secondary mb-12 -mt-8 leading-relaxed">
+          <p className="max-w-3xl text-sm sm:text-base lg:text-lg text-secondary mb-8 sm:mb-12 -mt-4 sm:-mt-8 leading-relaxed">
             Advancing decentralized healthcare data governance, privacy
             compliance, and distributed consensus through peer-reviewed research
             and patent-registered architectures.

@@ -68,18 +68,18 @@ export function Contact() {
 
   return (
     <section
-      className="contact-stage-scrim text-[#F5F5F5] min-h-[calc(100vh-76px)] flex flex-col justify-center pt-20 pb-8 sm:pt-24 sm:pb-10 transition-colors"
+      className="contact-stage-scrim text-[#F5F5F5] min-h-[clamp(520px,calc(100dvh-76px),860px)] flex flex-col justify-center py-[clamp(3.25rem,6.5vh,5.5rem)] transition-colors"
       id="contact"
     >
-      <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12">
+      <div className="portfolio-container">
         {/* Top Kicker matching image */}
-        <div className="editorial-tag text-accent font-mono text-xs uppercase tracking-widest mb-4">
+        <div className="editorial-tag text-accent font-mono uppercase tracking-widest mb-4">
           08 / CONTACT
         </div>
 
         {/* Giant Editorial Headline constrained left so hero wave shines center-right */}
-        <div className="max-w-lg lg:max-w-[500px]">
-          <h2 className="editorial-title text-4xl sm:text-5xl xl:text-[3.25rem] font-extrabold tracking-tight leading-[1.04] text-white">
+        <div className="min-w-0 max-w-lg lg:max-w-[520px]">
+          <h2 className="editorial-contact-title font-extrabold text-white">
             Have a good idea?
             <br />
             <span className="text-accent">Let's make it real.</span>
@@ -95,20 +95,20 @@ export function Contact() {
           {/* Giant Email CTA */}
           <div className="mt-6 flex flex-wrap items-center gap-3">
             <a
-              className="group inline-flex items-center gap-2 text-lg sm:text-xl md:text-2xl font-bold tracking-tight text-white hover:text-accent transition-colors"
+              className="group inline-flex max-w-full items-center gap-2 text-[clamp(0.95rem,0.75rem+1.2vw,1.5rem)] font-bold tracking-tight text-white hover:text-accent transition-colors break-all sm:break-normal"
               href={`mailto:${personal.email}`}
             >
               <span className="border-b-2 border-white/40 group-hover:border-accent transition-colors pb-1">
                 {personal.email}
               </span>
-              <span className="text-accent text-3xl transition-transform group-hover:translate-x-1 group-hover:-translate-y-1">
+              <span className="text-accent text-xl sm:text-2xl shrink-0 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1">
                 ↗
               </span>
             </a>
 
             <button
               aria-label="Copy email address"
-              className="rounded-full border border-white/25 bg-white/10 px-4 py-2 text-xs font-mono text-[#D4D4DC] hover:text-white hover:border-white/50 transition-colors"
+              className="min-h-10 rounded-full border border-white/25 bg-white/10 px-4 py-2 text-xs font-mono text-[#D4D4DC] hover:text-white hover:border-white/50 transition-colors"
               onClick={handleCopyEmail}
               type="button"
             >
@@ -117,9 +117,9 @@ export function Contact() {
           </div>
 
           {/* Action Row */}
-          <div className="mt-7 flex flex-wrap items-center gap-6">
+          <div className="mt-6 sm:mt-7 flex flex-wrap items-center gap-4 sm:gap-6">
             <button
-              className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-xs font-bold uppercase tracking-wider text-white hover:bg-white hover:text-black transition-all duration-200"
+              className="inline-flex min-h-11 items-center gap-2 rounded-full bg-accent px-6 py-3 text-xs font-bold uppercase tracking-wider text-white hover:bg-white hover:text-black transition-all duration-200"
               onClick={() => setShowDirectForm(!showDirectForm)}
               type="button"
             >
@@ -143,7 +143,7 @@ export function Contact() {
           {showDirectForm && (
             <motion.div
               animate={{ opacity: 1, height: 'auto' }}
-              className="mt-12 max-w-2xl rounded-2xl border border-white/15 bg-white/[0.04] backdrop-blur-xl p-6 sm:p-8 overflow-hidden shadow-2xl"
+              className="mt-8 sm:mt-12 w-full max-w-2xl rounded-2xl border border-white/15 bg-white/[0.04] backdrop-blur-xl p-[clamp(1.125rem,3vw,2rem)] overflow-hidden shadow-2xl"
               exit={{ opacity: 0, height: 0 }}
               initial={{ opacity: 0, height: 0 }}
               transition={{ duration: 0.3 }}

@@ -53,10 +53,10 @@ const experienceTags: Record<string, string[]> = {
 export function Experience() {
   return (
     <section
-      className="py-24 sm:py-32 border-t border-border/70"
+      className="portfolio-section border-t border-border/70"
       id="experience"
     >
-      <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12">
+      <div className="portfolio-container">
         <motion.div
           initial="hidden"
           variants={containerVariants}
@@ -64,28 +64,28 @@ export function Experience() {
           whileInView="visible"
         >
           {/* Section Header */}
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-4">
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 sm:mb-16 gap-4">
             <div className="editorial-tag">04 / CAREER &amp; TRACK RECORD</div>
-            <h2 className="editorial-title text-4xl sm:text-5xl lg:text-6xl font-extrabold text-primary text-left md:text-right">
+            <h2 className="editorial-section-title font-extrabold text-primary text-left md:text-right">
               Where I've built &amp; led.
             </h2>
           </div>
 
           {/* Timeline */}
-          <div className="relative border-l border-border/80 pl-6 sm:pl-10 space-y-12 max-w-5xl ml-2 sm:ml-6">
+          <div className="relative border-l border-border/80 ml-[clamp(0.35rem,1vw,1.25rem)] space-y-8 sm:space-y-12 max-w-5xl">
             {experiences.map((exp) => {
               const tags = experienceTags[exp.organization] || []
               const isLeadership = exp.type.includes('Leadership')
 
               return (
                 <motion.div
-                  className="relative group"
+                  className="relative group pl-[clamp(1.25rem,3.2vw,2.5rem)]"
                   key={`${exp.organization}-${exp.role}`}
                   variants={itemVariants}
                 >
-                  {/* Timeline Dot */}
+                  {/* Timeline Dot pinned directly to border-l track at any viewport size */}
                   <span
-                    className={`absolute -left-[31px] sm:-left-[47px] top-6 flex h-4 w-4 items-center justify-center rounded-full border-2 border-background shadow-soft transition-transform duration-300 group-hover:scale-125 ${
+                    className={`absolute -left-[8.5px] top-6 flex h-4 w-4 items-center justify-center rounded-full border-2 border-background shadow-soft transition-transform duration-300 group-hover:scale-125 ${
                       isLeadership
                         ? 'bg-accent ring-4 ring-accent/20'
                         : 'bg-primary ring-4 ring-primary/20'
@@ -93,7 +93,7 @@ export function Experience() {
                   />
 
                   {/* Card Content */}
-                  <div className="rounded-2xl glass-card p-6 sm:p-8">
+                  <div className="rounded-2xl glass-card p-5 sm:p-8 min-w-0">
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-border/60 pb-5">
                       <div>
                         <span className="font-mono text-xs font-semibold uppercase tracking-wider text-accent">

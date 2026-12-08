@@ -84,12 +84,15 @@ export function Skills() {
   })
 
   return (
-    <section className="py-24 sm:py-32 border-t border-border/70" id="skills">
-      <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12">
+    <section
+      className="portfolio-section border-t border-border/70"
+      id="skills"
+    >
+      <div className="portfolio-container">
         {/* Section Header matching image */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-4">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 sm:mb-16 gap-4">
           <div className="editorial-tag">03 / CAPABILITIES</div>
-          <h2 className="editorial-title text-4xl sm:text-5xl lg:text-6xl font-extrabold text-primary text-left md:text-right">
+          <h2 className="editorial-section-title font-extrabold text-primary text-left md:text-right">
             What I can help with.
           </h2>
         </div>
@@ -101,7 +104,8 @@ export function Skills() {
 
             return (
               <motion.div
-                className={`group cursor-pointer py-8 sm:py-10 transition-colors -mx-4 sm:-mx-8 px-4 sm:px-8 ${
+                aria-expanded={isExpanded}
+                className={`group cursor-pointer py-6 sm:py-10 transition-colors -mx-4 sm:-mx-8 px-4 sm:px-8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent ${
                   isExpanded
                     ? 'bg-white/30 dark:bg-white/[0.06]'
                     : 'hover:bg-white/20 dark:hover:bg-white/[0.03]'
@@ -109,24 +113,32 @@ export function Skills() {
                 initial={{ opacity: 0, y: 16 }}
                 key={item.id}
                 onClick={() => toggleRow(item.id)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault()
+                    toggleRow(item.id)
+                  }
+                }}
+                role="button"
+                tabIndex={0}
                 viewport={{ once: true }}
                 whileInView={{ opacity: 1, y: 0 }}
               >
-                <div className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-baseline">
+                <div className="grid grid-cols-1 md:grid-cols-12 gap-3 sm:gap-4 md:gap-8 items-baseline">
                   {/* Column 1: Index Number */}
                   <div className="md:col-span-1 font-mono text-xs sm:text-sm font-semibold text-accent">
                     {item.index}
                   </div>
 
                   {/* Column 2: Title */}
-                  <div className="md:col-span-4">
-                    <h3 className="text-xl sm:text-2xl font-bold text-primary tracking-tight group-hover:text-accent transition-colors">
+                  <div className="min-w-0 md:col-span-4">
+                    <h3 className="text-lg sm:text-xl lg:text-2xl font-bold text-primary tracking-tight group-hover:text-accent transition-colors">
                       {item.title}
                     </h3>
                   </div>
 
                   {/* Column 3: Description */}
-                  <div className="md:col-span-6">
+                  <div className="min-w-0 md:col-span-6">
                     <p className="text-sm sm:text-base leading-relaxed text-secondary font-normal">
                       {item.description}
                     </p>
@@ -145,7 +157,7 @@ export function Skills() {
                   </div>
 
                   {/* Column 4: Animated Diagonal Arrow */}
-                  <div className="md:col-span-1 flex md:justify-end text-xl text-muted group-hover:text-accent transition-all duration-200 group-hover:translate-x-1 group-hover:-translate-y-1">
+                  <div className="hidden md:flex md:col-span-1 md:justify-end text-xl text-muted group-hover:text-accent transition-all duration-200 group-hover:translate-x-1 group-hover:-translate-y-1">
                     ↗
                   </div>
                 </div>
@@ -155,9 +167,9 @@ export function Skills() {
         </div>
 
         {/* Matrix Toggle Button */}
-        <div className="mt-14 flex flex-col sm:flex-row items-center justify-between gap-4 pt-4">
+        <div className="mt-10 sm:mt-14 flex flex-col sm:flex-row items-center justify-between gap-4 pt-4">
           <button
-            className="inline-flex items-center gap-2 rounded-full glass-card px-6 py-3 text-xs font-bold uppercase tracking-wider text-primary hover:text-accent transition-all duration-200"
+            className="inline-flex items-center justify-center gap-2 rounded-full glass-card px-5 sm:px-6 py-3 text-xs font-bold uppercase tracking-wider text-primary hover:text-accent transition-all duration-200 max-w-full text-center whitespace-normal leading-snug"
             onClick={() => setShowFullMatrix(!showFullMatrix)}
             type="button"
           >
@@ -166,10 +178,10 @@ export function Skills() {
                 ? 'Hide Granular Skill Matrix'
                 : 'Browse Full Technical Skill Matrix & Certifications'}
             </span>
-            <span>{showFullMatrix ? '↑' : '↓'}</span>
+            <span className="shrink-0">{showFullMatrix ? '↑' : '↓'}</span>
           </button>
 
-          <span className="text-xs font-mono text-muted">
+          <span className="text-xs font-mono text-muted text-center sm:text-right">
             9 CATEGORIES · 5 INDUSTRY CERTIFICATIONS
           </span>
         </div>
@@ -197,7 +209,7 @@ export function Skills() {
               </div>
 
               {/* Categorized Skills Grid */}
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              <div className="fluid-grid-cards">
                 {filteredCategories.map((cat) => (
                   <div
                     className="rounded-2xl glass-card p-5"
@@ -221,11 +233,11 @@ export function Skills() {
               </div>
 
               {/* Certifications Row */}
-              <div className="mt-8 rounded-2xl glass-panel p-6">
+              <div className="mt-8 rounded-2xl glass-panel p-5 sm:p-6">
                 <h4 className="font-mono text-xs font-bold uppercase tracking-wider text-accent mb-4">
                   Verified Certifications
                 </h4>
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                <div className="fluid-grid-compact">
                   {certifications.map((cert) => (
                     <div
                       className="flex items-center gap-2.5 rounded-xl border border-border/60 bg-white/30 dark:bg-white/[0.04] backdrop-blur-sm p-3 text-xs text-secondary"

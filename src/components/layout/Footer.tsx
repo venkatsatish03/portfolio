@@ -10,8 +10,8 @@ export function Footer() {
   }
 
   return (
-    <footer className="border-t border-white/12 bg-[#0E0E0E]/68 backdrop-blur-lg text-[#B4B4C0] py-6 px-6 sm:px-8 lg:px-12">
-      <div className="mx-auto max-w-7xl flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono">
+    <footer className="border-t border-white/12 bg-[#0E0E0E]/68 backdrop-blur-lg text-[#B4B4C0] py-6">
+      <div className="portfolio-container flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-center sm:text-left">
         <p className="text-[#B4B4C0]">
           © {new Date().getFullYear()} {personal.fullName}. All rights reserved.
         </p>

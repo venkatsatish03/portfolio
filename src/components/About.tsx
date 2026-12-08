@@ -3,12 +3,12 @@ import { aboutSection, personal, education } from '@/data/portfolioData'
 
 export function About() {
   return (
-    <section className="py-24 sm:py-32 border-t border-border/70" id="about">
-      <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12">
+    <section className="portfolio-section border-t border-border/70" id="about">
+      <div className="portfolio-container">
         {/* Section Header matching image */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-4">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 sm:mb-16 gap-4">
           <div className="editorial-tag">02 / ABOUT ME</div>
-          <h2 className="editorial-title text-4xl sm:text-5xl lg:text-6xl font-extrabold text-primary text-left md:text-right">
+          <h2 className="editorial-section-title font-extrabold text-primary text-left md:text-right">
             Thoughtful by default.
             <br />
             Curious by nature.
@@ -16,15 +16,15 @@ export function About() {
         </div>
 
         {/* Two-Column Editorial Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-start">
           {/* Left Column: Portrait & Credential Frame */}
           <motion.div
-            className="lg:col-span-5"
+            className="min-w-0 lg:col-span-5"
             initial={{ opacity: 0, y: 24 }}
             viewport={{ once: true }}
             whileInView={{ opacity: 1, y: 0 }}
           >
-            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl glass-panel p-6 flex flex-col justify-between">
+            <div className="relative aspect-auto min-h-[340px] sm:aspect-[4/5] max-w-[400px] mx-auto lg:max-w-none w-full overflow-hidden rounded-2xl glass-panel p-5 sm:p-6 flex flex-col justify-between">
               <div className="flex items-center justify-between text-xs font-mono text-muted">
                 <span className="text-accent font-semibold uppercase tracking-wider">
                   VENKAT SATISH
@@ -65,14 +65,14 @@ export function About() {
 
           {/* Right Column: Bio, Philosophy & Highlights */}
           <motion.div
-            className="lg:col-span-7 flex flex-col justify-between"
+            className="min-w-0 lg:col-span-7 flex flex-col justify-between"
             initial={{ opacity: 0, y: 24 }}
             transition={{ delay: 0.1 }}
             viewport={{ once: true }}
             whileInView={{ opacity: 1, y: 0 }}
           >
             {/* Lead Narrative */}
-            <h3 className="editorial-title text-2xl sm:text-3xl font-bold text-primary leading-snug">
+            <h3 className="editorial-title text-[clamp(1.3rem,1.05rem+1.1vw,1.9rem)] font-bold text-primary leading-snug">
               I'm a software engineer focused on the space between security,
               blockchain, and intelligent systems.
             </h3>
@@ -93,7 +93,7 @@ export function About() {
               <h4 className="text-xs font-mono font-semibold uppercase tracking-wider text-accent mb-4">
                 Profile Highlights &amp; Accolades
               </h4>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className="fluid-grid-compact">
                 {aboutSection.highlights.slice(0, 6).map((item) => (
                   <div
                     className="flex items-start gap-2.5 rounded-xl glass-card p-3 text-xs text-secondary hover:border-accent/40"
